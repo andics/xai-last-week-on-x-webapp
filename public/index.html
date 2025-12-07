@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Last Week on X — Your Personal Podcast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated Blob Background -->
+  <div class="blob-container">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <div class="blob blob-5"></div>
+  </div>
+  
+  <!-- Glass overlay for depth -->
+  <div class="glass-overlay"></div>
+  
+  <!-- Main Content -->
+  <main class="login-container">
+    <div class="login-card">
+      <!-- Logo / Brand -->
+      <div class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+        </div>
+        <h1 class="brand-title">Last Week on <span class="x-highlight">X</span></h1>
+        <p class="brand-tagline">Your timeline, transformed into a personal podcast</p>
+      </div>
+      
+      <!-- Features -->
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">🎧</div>
+          <span>AI-Powered Summaries</span>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <span>Weekly Highlights</span>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🎙️</div>
+          <span>Natural Voice</span>
+        </div>
+      </div>
+      
+      <!-- Login Button -->
+      <div class="login-actions">
+        <a href="/auth/twitter" class="login-btn" id="loginBtn">
+          <svg class="x-logo" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>Continue with X</span>
+        </a>
+        
+        <button class="demo-btn" id="demoBtn" style="display: none;">
+          <span>Try Demo Mode</span>
+        </button>
+      </div>
+      
+      <!-- Demo mode notice -->
+      <p class="demo-notice" id="demoNotice" style="display: none;">
+        OAuth not configured. Using demo mode.
+      </p>
+      
+      <!-- Footer -->
+      <div class="login-footer">
+        <p>By continuing, you agree to let us read your timeline</p>
+      </div>
+    </div>
+    
+    <!-- Floating particles -->
+    <div class="particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,742 @@
+/* ============================================
+   CSS Variables & Theme
+   ============================================ */
+:root {
+  /* Dark theme with warm accents */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --text-primary: #f8f8fc;
+  --text-secondary: #a0a0b8;
+  --text-muted: #6b6b80;
+  
+  /* Accent colors for blobs */
+  --blob-coral: #ff6b6b;
+  --blob-violet: #845ef7;
+  --blob-cyan: #22d3ee;
+  --blob-amber: #fbbf24;
+  --blob-rose: #f43f5e;
+  
+  /* UI accents */
+  --accent-primary: #845ef7;
+  --accent-glow: rgba(132, 94, 247, 0.4);
+  
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Effects */
+  --blur-strength: 100px;
+  --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ============================================
+   Animated Blob Background
+   ============================================ */
+.blob-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  background: var(--bg-primary);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(var(--blur-strength));
+  opacity: 0.7;
+  mix-blend-mode: screen;
+  animation: float 20s ease-in-out infinite;
+}
+
+.blob-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--blob-coral) 0%, transparent 70%);
+  top: -10%;
+  left: -10%;
+  animation-delay: 0s;
+  animation-duration: 25s;
+}
+
+.blob-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--blob-violet) 0%, transparent 70%);
+  top: 50%;
+  right: -15%;
+  animation-delay: -5s;
+  animation-duration: 22s;
+}
+
+.blob-3 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, var(--blob-cyan) 0%, transparent 70%);
+  bottom: -10%;
+  left: 30%;
+  animation-delay: -10s;
+  animation-duration: 28s;
+}
+
+.blob-4 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, var(--blob-amber) 0%, transparent 70%);
+  top: 20%;
+  left: 50%;
+  animation-delay: -15s;
+  animation-duration: 24s;
+}
+
+.blob-5 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--blob-rose) 0%, transparent 70%);
+  bottom: 30%;
+  right: 20%;
+  animation-delay: -8s;
+  animation-duration: 26s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate(50px, -80px) scale(1.1) rotate(5deg);
+  }
+  50% {
+    transform: translate(-30px, 60px) scale(0.95) rotate(-3deg);
+  }
+  75% {
+    transform: translate(70px, 40px) scale(1.05) rotate(8deg);
+  }
+}
+
+/* Glass overlay for depth */
+.glass-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, var(--bg-primary) 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ============================================
+   Login Container
+   ============================================ */
+.login-container {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+}
+
+.login-card {
+  background: rgba(18, 18, 26, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: var(--space-3xl);
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.3),
+    0 0 80px rgba(132, 94, 247, 0.1);
+  animation: cardAppear 0.8s var(--transition-smooth) forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes cardAppear {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Brand / Logo
+   ============================================ */
+.brand {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.logo-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-lg);
+  background: linear-gradient(135deg, var(--blob-violet), var(--blob-coral));
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 8px 32px rgba(132, 94, 247, 0.4);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.logo-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 8px 32px rgba(132, 94, 247, 0.4);
+  }
+  50% {
+    box-shadow: 0 8px 48px rgba(132, 94, 247, 0.6);
+  }
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+  letter-spacing: -0.02em;
+}
+
+.x-highlight {
+  background: linear-gradient(135deg, var(--blob-violet), var(--blob-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-tagline {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+/* ============================================
+   Features
+   ============================================ */
+.features {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  opacity: 0;
+  animation: featureAppear 0.5s var(--transition-smooth) forwards;
+}
+
+.feature:nth-child(1) { animation-delay: 0.3s; }
+.feature:nth-child(2) { animation-delay: 0.4s; }
+.feature:nth-child(3) { animation-delay: 0.5s; }
+
+@keyframes featureAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feature-icon {
+  font-size: 1.5rem;
+}
+
+.feature span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+/* ============================================
+   Login Button
+   ============================================ */
+.login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-md) var(--space-xl);
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--blob-violet), var(--blob-cyan));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
+}
+
+.login-btn:hover::before {
+  opacity: 1;
+}
+
+.login-btn:hover .x-logo,
+.login-btn:hover span {
+  color: white;
+}
+
+.login-btn .x-logo,
+.login-btn span {
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.x-logo {
+  width: 20px;
+  height: 20px;
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+/* Demo button */
+.demo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--space-md) var(--space-xl);
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.demo-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+}
+
+.demo-notice {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: var(--space-sm);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.login-footer {
+  text-align: center;
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.login-footer p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Floating Particles
+   ============================================ */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: particleFloat 15s linear infinite;
+}
+
+.particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+.particle:nth-child(2) { left: 25%; animation-delay: -3s; }
+.particle:nth-child(3) { left: 40%; animation-delay: -6s; }
+.particle:nth-child(4) { left: 60%; animation-delay: -9s; }
+.particle:nth-child(5) { left: 75%; animation-delay: -12s; }
+.particle:nth-child(6) { left: 90%; animation-delay: -7s; }
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   Podcast Page Styles
+   ============================================ */
+.podcast-container {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+  gap: var(--space-xl);
+}
+
+.podcast-card {
+  background: rgba(18, 18, 26, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: var(--space-3xl);
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.3),
+    0 0 80px rgba(132, 94, 247, 0.1);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blob-violet), var(--blob-coral));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-name {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.user-handle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Podcast status */
+.podcast-status {
+  margin-bottom: var(--space-2xl);
+}
+
+.status-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--space-lg);
+  position: relative;
+}
+
+.status-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blob-violet), var(--blob-cyan));
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+.status-icon::after {
+  content: '🎙️';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+}
+
+.status-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  margin-bottom: var(--space-sm);
+}
+
+.status-subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* Progress bar */
+.progress-container {
+  margin-bottom: var(--space-2xl);
+}
+
+.progress-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blob-violet), var(--blob-cyan));
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.progress-fill.indeterminate {
+  width: 30%;
+  animation: indeterminate 1.5s ease-in-out infinite;
+}
+
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.progress-text {
+  margin-top: var(--space-sm);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Podcast content */
+.podcast-content {
+  text-align: left;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.podcast-content p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: var(--space-md);
+}
+
+.podcast-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Audio controls */
+.audio-controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-xl);
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.control-btn.primary {
+  background: linear-gradient(135deg, var(--blob-violet), var(--blob-cyan));
+  color: white;
+}
+
+.control-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(132, 94, 247, 0.4);
+}
+
+.control-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.control-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Logout link */
+.logout-link {
+  position: fixed;
+  top: var(--space-xl);
+  right: var(--space-xl);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.logout-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 640px) {
+  .login-card,
+  .podcast-card {
+    padding: var(--space-xl);
+    border-radius: 20px;
+  }
+  
+  .brand-title {
+    font-size: 1.75rem;
+  }
+  
+  .features {
+    gap: var(--space-md);
+  }
+  
+  .blob {
+    filter: blur(80px);
+  }
+  
+  .blob-1 { width: 400px; height: 400px; }
+  .blob-2 { width: 350px; height: 350px; }
+  .blob-3 { width: 300px; height: 300px; }
+  .blob-4 { width: 250px; height: 250px; }
+  .blob-5 { width: 280px; height: 280px; }
+}
+
+/* ============================================
+   Hidden utility
+   ============================================ */
+.hidden {
+  display: none !important;
+}
+
